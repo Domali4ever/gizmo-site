@@ -9,10 +9,9 @@
 
   // ---- flip cards (Make / Play / Adapt / diverge) ----------------------------------
   var LENSES = ['make', 'play', 'adapt', 'diverge'];
-  var flipped = {};
+  var showBack = {};
 
   LENSES.forEach(function (key) {
-    flipped[key] = false;
     var inner = document.getElementById(key + '-flip');
     if (!inner) return;
     var front = inner.querySelector('.gz-flip-front');
@@ -20,51 +19,45 @@
     var frontBtn = front.querySelector('[data-flip-toggle]');
     var backBtn = back.querySelector('[data-flip-toggle]');
 
-    function apply() {
-      var f = flipped[key];
-      inner.style.transform = f ? 'rotateY(180deg)' : 'rotateY(0deg)';
-      front.setAttribute('aria-hidden', String(f));
-      back.setAttribute('aria-hidden', String(!f));
-      front.style.pointerEvents = f ? 'none' : 'auto';
-      back.style.pointerEvents = f ? 'auto' : 'none';
-      frontBtn.tabIndex = f ? -1 : 0;
-      backBtn.tabIndex = f ? 0 : -1;
-    }
+    showBack[key] = function (open, moveFocus) {
+      inner.style.transform = open ? 'rotateY(180deg)' : 'rotateY(0deg)';
+      var visible = open ? back : front;
+      var hidden = open ? front : back;
+      visible.inert = false;
+      visible.setAttribute('aria-hidden', 'false');
+      visible.style.pointerEvents = 'auto';
+      frontBtn.tabIndex = open ? -1 : 0;
+      backBtn.tabIndex = open ? 0 : -1;
+      if (moveFocus) (open ? backBtn : frontBtn).focus({ preventScroll: true });
+      hidden.inert = true;
+      hidden.setAttribute('aria-hidden', 'true');
+      hidden.style.pointerEvents = 'none';
+    };
 
-    function toggle() {
-      flipped[key] = !flipped[key];
-      apply();
-    }
-
-    front.addEventListener('click', toggle);
-    frontBtn.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
-    backBtn.addEventListener('click', toggle);
+    back.inert = true;
+    front.addEventListener('click', function () { showBack[key](true, true); });
+    backBtn.addEventListener('click', function () { showBack[key](false, true); });
   });
 
-  function unflip(key) {
-    if (flipped[key]) {
-      flipped[key] = false;
-      var inner = document.getElementById(key + '-flip');
-      if (!inner) return;
-      var front = inner.querySelector('.gz-flip-front');
-      var back = inner.querySelector('.gz-flip-back');
-      inner.style.transform = 'rotateY(0deg)';
-      front.setAttribute('aria-hidden', 'false');
-      back.setAttribute('aria-hidden', 'true');
-      front.style.pointerEvents = 'auto';
-      back.style.pointerEvents = 'none';
-      front.querySelector('[data-flip-toggle]').tabIndex = 0;
-      back.querySelector('[data-flip-toggle]').tabIndex = -1;
-    }
-  }
+  // The hero shortcuts open the relevant card face. Other navigation keeps the front.
+  document.querySelectorAll('[data-show-back]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      showBack[link.hash.slice(1)](true);
+    });
+  });
 
   // ---- magnet-tile hover backgrounds -----------------------------------------------------
   var ICON_SRC = {
     Make: 'lens-icons/make-icon.svg',
     Play: 'lens-icons/play-icon.svg',
     Adapt: 'lens-icons/adapt-icon.svg',
-    diverge: 'lens-icons/diverge-icon.svg'
+    diverge: 'lens-icons/divergence-icon.svg'
   };
+  // Use the same source for inline lens artwork and every magnet tile.
+  document.querySelectorAll('img[data-gz-icon]').forEach(function (img) {
+    img.src = ICON_SRC[img.dataset.gzIcon];
+  });
   // one theme per lens: the tile fill, its hard drop-shadow accent, and how the icon is tinted.
   var TILE_THEMES = {
     Make: { fill: '#084a8c', shadow: '#f9b233', tint: 'brightness(0) invert(1)' },
@@ -73,7 +66,7 @@
     diverge: { fill: '#f9b233', shadow: '#1fb755', tint: 'brightness(0)' }
   };
   var ALL_LENSES = ['Make', 'Play', 'Adapt', 'diverge'];
-  var COLS = 20, ROWS = 10, RADIUS = 170;
+  var COLS = 20, ROWS = 10, GAP = 10, RADIUS = 170;
 
   var TILE_CONFIGS = [
     { sectionId: 'g-hero', tilesId: 'tiles-hero', lenses: ALL_LENSES, dark: false },
@@ -100,6 +93,12 @@
       };
     });
 
+    // Keep the existing staggered grid. Crop excess tracks at the edges instead
+    // of stretching the cells when the section has a different aspect ratio.
+    var pitch = 0;
+    container.style.gap = GAP + 'px';
+    container.style.gridTemplateColumns = 'repeat(' + COLS + ', var(--tile-size))';
+    container.style.gridTemplateRows = 'repeat(' + ROWS + ', var(--tile-size))';
     var tiles = [];
     for (var r = 0; r < ROWS; r++) {
       var rowShiftCss = (r % 2 === 0) ? '0' : '50%';
@@ -125,17 +124,23 @@
       }
     }
 
-    var mag = { x: -9999, y: -9999, w: 1, h: 1 };
-    var pending = false;
+    var mag = { x: -9999, y: -9999 };
+    var pending = 0;
+    var gridSize = new ResizeObserver(function (entries) {
+      var rect = entries[0].contentRect;
+      pitch = Math.ceil(Math.max((rect.width + GAP) / COLS, (rect.height + GAP) / ROWS));
+      container.style.setProperty('--tile-size', Math.max(0, pitch - GAP) + 'px');
+    });
+    gridSize.observe(container);
 
     function update() {
-      pending = false;
-      var cw = mag.w / COLS, ch = mag.h / ROWS;
+      pending = 0;
+      var half = (pitch - GAP) / 2;
       for (var i = 0; i < tiles.length; i++) {
         var t = tiles[i];
-        var rowShift = (t.row % 2 === 0) ? 0 : cw / 2;
-        var dx = mag.x - ((t.col + 0.5) * cw + rowShift);
-        var dy = mag.y - (t.row + 0.5) * ch;
+        var rowShift = (t.row % 2 === 0) ? 0 : half;
+        var dx = mag.x - (t.col * pitch + half + rowShift);
+        var dy = mag.y - (t.row * pitch + half);
         var dist = Math.hypot(dx, dy);
         var v = dist >= RADIUS ? 0 : 1 - dist / RADIUS;
         var e = v * v;
@@ -152,18 +157,14 @@
     }
 
     section.addEventListener('mousemove', function (e) {
-      if (pending) return;
-      pending = true;
       var r = section.getBoundingClientRect();
-      var x = e.clientX - r.left, y = e.clientY - r.top, w = r.width, h = r.height;
-      requestAnimationFrame(function () {
-        mag = { x: x, y: y, w: w, h: h };
-        update();
-      });
+      mag = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (!pending) pending = requestAnimationFrame(update);
     });
 
     section.addEventListener('mouseleave', function () {
-      mag = { x: -9999, y: -9999, w: mag.w, h: mag.h };
+      cancelAnimationFrame(pending);
+      mag = { x: -9999, y: -9999 };
       update();
     });
   });
@@ -175,11 +176,12 @@
   function updateRail() {
     railLinks.forEach(function (a) {
       var sectionIdx = Number(a.dataset.rail);
-      var collected = current >= sectionIdx;
       var active = current === sectionIdx;
-      a.style.background = collected ? a.dataset.color : 'transparent';
-      a.style.color = collected ? a.dataset.fg : '#8c8c94';
-      a.style.borderColor = collected ? a.dataset.color : '#3f3f46';
+      if (active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+      a.style.background = active ? a.dataset.color : 'transparent';
+      a.style.color = active ? a.dataset.fg : '#8c8c94';
+      a.style.borderColor = active ? a.dataset.color : '#3f3f46';
       a.style.boxShadow = active ? '4px 4px 0 #f7f7f7' : 'none';
     });
   }
@@ -190,10 +192,11 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) {
-        var key = en.target.id === 'make-it-matter' ? null : en.target.id;
-        if (key && flipped[key]) unflip(key);
+        var key = en.target.id;
+        if (showBack[key]) showBack[key](false);
         return;
       }
+      if (en.intersectionRatio < 0.5) return;
       var idx = sections.indexOf(en.target);
       if (idx !== current) {
         current = idx;
@@ -207,15 +210,17 @@
       });
       var letter = en.target.querySelector('[data-letter]');
       if (letter) {
-        var t = getComputedStyle(letter).transform;
+        var style = getComputedStyle(letter);
+        var t = style.transform;
         var base = (t && t !== 'none') ? t + ' ' : '';
         letter.animate(
-          [{ opacity: 0, transform: base + 'translateX(80px)' }, { opacity: 1, transform: base + 'translateX(0px)' }],
+          [{ opacity: 0, transform: base + 'translateX(var(--letter-entry, 80px))' },
+           { opacity: style.opacity, transform: base + 'translateX(0px)' }],
           { duration: 800, easing: EASE, fill: 'backwards' }
         );
       }
     });
-  }, { root: scrollRoot, threshold: 0.4 });
+  }, { root: scrollRoot, threshold: 0.5 });
 
   sections.forEach(function (s) { io.observe(s); });
 })();

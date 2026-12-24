@@ -146,13 +146,151 @@ a:hover { color: #1fb755; }
 @keyframes gz-dash { to { stroke-dashoffset: -2040; } }
 .gz-neon-line { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 140 1900; opacity: 0; animation: gz-neon 13s ease-in-out infinite, gz-dash 34s linear infinite; }
 
-#gz-scroll { scroll-snap-type: y mandatory; }
+#gz-scroll { --gz-rail: 76px; scroll-snap-type: y mandatory; }
+
+/* Landing page */
+.gz-hero-logo { width: min(533px, 40vw, 62dvh); }
+[data-gz-hero-grid] {
+  --hero-gap: clamp(12px, 2.6dvh, 32px);
+  position: relative; z-index: 2; flex: 1; display: grid;
+  grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--hero-gap);
+}
+.gz-hero-message h1 { margin: var(--hero-gap) 0 0; }
+.gz-hero-message p {
+  margin: 0;
+  color: #1fb755; font-size: clamp(17px, min(2.4vw, 4dvh), 36px);
+  font-weight: 500; letter-spacing: 0.04em;
+}
+.gz-headline { display: block; width: min(100%, 1202px, 120dvh); aspect-ratio: 1091.41 / 397.26; }
+.gz-phone-headline, .gz-tablet-headline { display: none; }
+.gz-hero-controls { display: flex; flex-direction: column; justify-self: start; }
+.gz-actions { display: flex; gap: clamp(16px, 1.6vw, 26px); }
+.gz-actions a, .gz-btn-mim-start {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-height: 46px; padding: clamp(11px, 2dvh, 20px) clamp(17px, 2.5vw, 38px);
+  border: 3px solid #f7f7f7; color: #18181b; text-align: center;
+  font-size: clamp(13px, 1.2vw, 17px); font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+}
+.gz-flip-front p, #footer p { text-wrap: pretty; }
+.gz-flip-back > div:first-child { text-wrap: balance; }
+.gz-btn-back { white-space: nowrap; }
+.gz-btn-view-work { background: #f7f7f7; box-shadow: 9px 9px 0 #084a8c; }
+.gz-actions .gz-btn-hero-start { background: #1fb755; border-color: #1fb755; box-shadow: 9px 9px 0 #e8323a; }
+.gz-actions .gz-btn-follow { background: #18181b; color: #f7f7f7; }
+.gz-scrolldown {
+  position: relative; align-self: flex-end; margin-top: 22px;
+  display: block; width: clamp(54px, 10dvh, 94px);
+  aspect-ratio: 127.07 / 119.83; transition: transform 0.45s cubic-bezier(.2,.9,.25,1);
+}
+
+/* Make It Matter. The headline shares a left edge with the supporting copy.
+   The action occupies the space between that copy and the circular mark. */
+[data-gz-mim] { grid-template-columns: minmax(0, 1fr); }
+.gz-matter-copy {
+  position: relative; z-index: 2; display: grid; align-items: center;
+  grid-template-areas: "label label label" "title title mark" "sub action mark";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.28fr);
+  gap: clamp(18px, 4dvh, 56px) clamp(24px, 3.8vw, 84px);
+  width: min(100%, 1760px); margin: 0 auto;
+}
+.gz-matter-label, .gz-matter-title p {
+  font-size: clamp(12px, 1vw, 15px); font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.gz-matter-label {
+  grid-area: label; display: flex; align-items: center;
+  gap: clamp(12px, 1.6vw, 32px); color: #f9b233;
+}
+.gz-matter-label img:first-child { height: clamp(26px, 5dvh, 54px); }
+.gz-matter-label img:nth-of-type(2) { flex: 1; width: 0; height: 2px; object-fit: cover; opacity: .4; }
+.gz-matter-label img:last-child { width: min(17vw, 30dvh, 260px); }
+.gz-matter-title { grid-area: title; }
+.gz-matter-title p { color: #1fb755; margin: 0 0 clamp(10px, 2.2dvh, 28px); }
+.gz-matter-title h2 { margin: 0; }
+.gz-matter-title img { display: block; width: min(100%, 112dvh, 1010px); }
+.gz-matter-subhead { grid-area: sub; width: min(100%, 410px); }
+[data-gz-mim-mark] { grid-area: mark; width: min(100%, 66dvh); justify-self: end; }
+.gz-project {
+  grid-area: action; display: grid; gap: 16px; text-align: center;
+  width: min(100% - 7px, 400px); justify-self: center;
+}
+.gz-btn-mim-start {
+  background: #e8323a; color: #fff; box-shadow: 7px 7px 0 #f7f7f7;
+  font-family: inherit; font-size: clamp(14px, 1.4vw, 23px); padding: clamp(13px, 2.3dvh, 24px) 8px;
+}
+.gz-btn-mim-start:disabled { cursor: not-allowed; }
+.gz-project small { font-size: 13px; letter-spacing: .04em; color: #c4c4cb; }
+
+/* Tablets: give the headline a full row, then pair the invitation with the mark. */
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 780px) {
+  .gz-matter-copy {
+    grid-template-areas: "label label" "title title" "sub mark" "action mark";
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(18px, 3.8dvh, 48px) 5vw;
+  }
+  .gz-matter-title img { width: min(100%, 82dvh); }
+  .gz-matter-label img:last-child { width: 24vw; }
+  [data-gz-mim-mark] { width: min(100%, 28dvh); }
+  .gz-project { justify-self: end; width: min(92%, 380px); margin-right: 7px; }
+  .gz-btn-mim-start { font-size: clamp(14px, 2.25vw, 20px); }
+}
+
+/* Vertical invitation with the seal, message and project action on one axis. */
+@media (max-width: 560px) and (orientation: portrait) {
+  #make-it-matter { --gz-pad-y: clamp(18px, 4dvh, 42px); }
+  .gz-matter-copy {
+    align-self: stretch; justify-items: center; align-content: space-between;
+    grid-template-areas: "label" "mark" "title" "sub" "action";
+    grid-template-columns: minmax(0, 1fr); row-gap: 12px;
+  }
+  .gz-matter-label { width: 100%; gap: 10px; }
+  .gz-matter-label img:last-child { width: 27vw; }
+  .gz-matter-label, .gz-matter-title p { font-size: clamp(11px, 3vw, 14px); letter-spacing: .16em; }
+  [data-gz-mim-mark] { justify-self: center; width: min(54vw, 24dvh); }
+  .gz-matter-title { width: min(100%, 56dvh); }
+  .gz-matter-subhead { justify-self: start; width: min(86%, 43dvh); margin-left: max(0px, 50% - 28dvh); }
+  .gz-project { width: min(100% - 7px, 420px); justify-self: center; margin: 0; }
+  .gz-btn-mim-start { font-size: clamp(16px, 4.5vw, 21px); }
+}
+@media (max-width: 560px) and (orientation: portrait) and (max-height: 720px) {
+  #make-it-matter { --gz-pad-y: 3dvh; }
+  .gz-matter-copy { row-gap: 9px; }
+  [data-gz-mim-mark] { width: 20dvh; }
+  .gz-matter-title p { margin-bottom: 8px; }
+  .gz-project { gap: 13px; }
+  .gz-btn-mim-start { padding: 10px 6px; }
+}
+
+/* With little height, pair the headline and mark above the two bottom items. */
+@media (min-width: 440px) and (max-width: 900px) and (max-height: 650px) and (orientation: landscape),
+       (min-width: 901px) and (max-height: 410px) {
+  .gz-matter-copy {
+    grid-template-areas: "label label" "title mark" "sub action";
+    grid-template-columns: minmax(0, 1.55fr) minmax(180px, 1fr);
+    gap: clamp(10px, 3.2dvh, 24px) 5vw;
+  }
+  .gz-matter-label img:last-child { width: min(22vw, 32dvh); }
+  .gz-matter-title img { width: min(100%, 110dvh); }
+  .gz-matter-title p { margin-bottom: 8px; }
+  [data-gz-mim-mark] { width: min(100%, 50dvh); justify-self: center; }
+  .gz-matter-subhead { width: min(100%, 56dvh, 320px); }
+  .gz-project { width: min(100% - 7px, 320px); justify-self: center; margin: 0; gap: 13px; }
+  .gz-btn-mim-start { font-size: clamp(13px, 1.8vw, 18px); padding: 10px 6px; min-height: 42px; }
+}
+@media (min-width: 520px) and (max-width: 900px) and (max-height: 430px) {
+  /* Reserve header, footer rail, bottom row, and both gutters before fitting the artwork. */
+  .gz-matter-copy { --feature-height: calc(100dvh - 220px); }
+  [data-gz-mim-mark] { width: min(100%, var(--feature-height)); }
+  .gz-matter-title img { width: min(100%, (var(--feature-height) - 22px) * 2.53); }
+  .gz-matter-subhead { width: min(100%, 50dvh); }
+}
 
 /* magnet-tile hover backgrounds: identical grid shell on every section, tiles themselves are
    generated and animated by script.js */
 .gz-tiles {
   position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-  display: grid; grid-template-columns: repeat(20, 1fr); grid-template-rows: repeat(10, 1fr); gap: 10px;
+  display: grid; --tile-size: 0px;
 }
 .gz-tile { position: relative; border: 1px solid transparent; transition: transform .2s ease-out, background-color .2s ease-out, border-color .2s ease-out, box-shadow .2s ease-out; }
 .gz-tile-icon { position: absolute; left: 27%; top: 27%; width: 46%; height: 46%; pointer-events: none; background-size: contain; background-position: center; background-repeat: no-repeat; transition: opacity .2s ease-out; opacity: 0; }
@@ -162,6 +300,38 @@ a:hover { color: #1fb755; }
   border: 2px dashed currentColor; opacity: 0.45; display: flex; align-items: center; justify-content: center;
   font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 8px;
 }
+
+.gz-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.2vw, 16px); flex: 1; }
+.gz-service { display: grid; grid-template-rows: 1fr auto auto; text-align: center; gap: 5px; }
+.gz-service .gz-work-slot {
+  min-height: clamp(60px, 18dvh, 160px); color: #f9b233; opacity: 1;
+  font: clamp(20px, 3vw, 38px) 'Archivo Black', sans-serif;
+  background: repeating-linear-gradient(-45deg, transparent 0 12px, #f9b23312 12px 14px);
+}
+.gz-service strong { color: #f9b233; margin-top: 6px; font-size: clamp(14px, 1.4vw, 20px); }
+.gz-service span { font-size: clamp(12px, 1vw, 16px); }
+.gz-work-status { color: #c4c4cb; font-size: 14px; margin: 4px 0 0; }
+
+/* Dark green blades with a white edge on the card only. */
+.gz-adapt-sticker {
+  filter: brightness(.28)
+    drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white)
+    drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white);
+}
+
+/* Theater poster stays local and silent when there is no feature. */
+.gz-theater {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: min(100%, 72dvh); align-self: center; aspect-ratio: 16 / 9; text-align: center;
+  background: repeating-linear-gradient(#101014 0 3px, #15151a 3px 5px);
+  box-shadow: inset 0 0 0 2px #3f3f46; font-size: clamp(13px, 1.1vw, 16px);
+}
+.gz-theater img { width: 24%; margin-block: -4% -3%; }
+.gz-theater strong { font: clamp(14px, min(1.6vw, 3dvh), 22px) 'Archivo Black', sans-serif; text-transform: uppercase; }
+.gz-theater span { color: #c4c4cb; max-width: 90%; margin: 6px auto 12px; }
+.gz-channels { display: flex; gap: 12px; }
+.gz-channels > * { flex: 1; text-align: center; font-weight: 700; }
+.gz-channels small { display: block; color: #c4c4cb; margin-top: 3px; font-weight: 400; }
 
 /* hover states (were inline style-hover attributes in the design-tool export) */
 .gz-hero-nav-make:hover { color: #3b82d4; }
@@ -175,8 +345,8 @@ a:hover { color: #1fb755; }
 
 .gz-btn-view-work:hover { transform: translate(4px, 4px); box-shadow: 5px 5px 0 #084a8c; color: #18181b; }
 .gz-btn-hero-start:hover { transform: translate(4px, 4px); box-shadow: 5px 5px 0 #e8323a; color: #18181b; }
-.gz-btn-follow:hover { background: #f7f7f7; color: #18181b; }
-.gz-btn-mim-start:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #f7f7f7; color: #f7f7f7; }
+.gz-actions .gz-btn-follow:hover { background: #f7f7f7; color: #18181b; }
+.gz-btn-mim-start:not(:disabled):hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #f7f7f7; color: #f7f7f7; }
 
 .gz-scrolldown:hover { transform: scale(1.1); }
 .gz-scrolldown:hover .gz-scroll-curve { transform: rotate(360deg); }
@@ -187,19 +357,274 @@ a:hover { color: #1fb755; }
 .gz-btn-services-diverge:hover { background: #18181b; color: #f9b233; }
 .gz-btn-back:hover { transform: translateX(-3px); }
 
-/* responsive: the only rules that cannot be inline — viewport-conditional layout */
+/* Tablets keep a full-width headline and a bottom rail in portrait. */
 @media (max-width: 1024px) { #gz-scroll { --gz-rail: 60px; } }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
   #gz-scroll { --gz-rail: 0px; }
   #gz-content { grid-column: 1 / -1 !important; }
   [data-gz-rail] { position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important;
     bottom: 0 !important; height: 58px !important; flex-direction: row !important; justify-content: center !important;
     gap: 14px; padding: 0 16px !important; border-right: 0 !important; border-top: 3px solid #f7f7f7; }
   [data-gz-rail-letters] { flex-direction: row !important; }
-  [data-gz-rail-mark], [data-gz-rail-year] { display: none; }
+  [data-gz-rail-year] { display: none; }
   [data-gz-section] { padding-bottom: calc(58px + var(--gz-pad-y)) !important; }
-  [data-gz-hero-grid], [data-gz-mim] { grid-template-columns: minmax(0, 1fr) !important; }
-  [data-gz-scrolldown], [data-gz-mim-mark] { display: none !important; }
   [data-gz-bg-letter] { opacity: 0.35; }
 }
+/* Tablet portrait keeps the full line length, with room below for the actions. */
+@media (min-width: 561px) and (max-width: 1100px) and (orientation: portrait),
+       (min-width: 561px) and (max-width: 900px) and (min-height: 651px) {
+  .gz-hero-logo { width: min(46vw, 480px, 48dvh); }
+  [data-gz-hero-grid] {
+    align-content: stretch; grid-template-rows: 1fr auto;
+  }
+  .gz-hero-message { align-self: center; }
+  .gz-headline { width: min(100%, 105dvh); }
+  [data-gz-hero-grid] p { font-size: 3vw; }
+  .gz-hero-controls { width: 100%; }
+  .gz-actions { width: 100%; }
+  .gz-actions a { flex: 1 0 auto; padding-inline: 8px; }
+  .gz-scrolldown { margin-top: 3dvh; }
+}
+@media (min-width: 561px) and (max-width: 1100px) and (min-height: 820px) and (max-aspect-ratio: 4/5) {
+  .gz-headline { width: min(100%, 68dvh); aspect-ratio: 784 / 526; }
+  .gz-wide-headline { display: none; }
+  .gz-tablet-headline { display: block; }
+  .gz-actions a { font-size: clamp(13px, 1.9vw, 18px); min-height: 6dvh; }
+}
+@media (max-width: 360px) {
+  [data-gz-rail] { gap: 8px; }
+  [data-gz-rail-letters] { gap: 6px !important; }
+}
+@media (max-height: 650px) and (min-width: 520px) and (max-width: 900px) and (orientation: landscape),
+       (max-height: 540px) and (min-width: 901px) {
+  #g-hero, #make-it-matter { --gz-pad-y: 14px; }
+  .gz-hero-logo { width: min(32vw, 46dvh); }
+  [data-gz-hero-grid] { --hero-gap: 8px; }
+  .gz-headline { width: min(100%, 106dvh, calc((100dvh - 204px) * 2.7)); }
+  .gz-actions a { padding: 8px 1.4vw; min-height: 42px; font-size: clamp(11px, 1.6vw, 14px); letter-spacing: .09em; }
+  .gz-scrolldown { width: clamp(46px, 12dvh, 64px); }
+}
+@media (min-width: 520px) and (max-width: 709px) and (max-height: 650px) and (orientation: landscape) {
+  .gz-scrolldown { position: absolute; right: 0; bottom: 0; margin: 0; }
+  .gz-actions a { padding-inline: 6px; }
+}
+@media (max-height: 510px) {
+  [data-gz-section] { --gz-pad-y: 14px; }
+  .gz-flip-front p { font-size: 14px !important; line-height: 1.35 !important; }
+  .gz-flip-back > div:has(> .gz-work-slot) { height: 24dvh !important; }
+  .gz-flip-back > div:first-child > div { letter-spacing: .12em !important; }
+  #footer > div:first-child { gap: 14px !important; }
+  #footer > div:first-child img { width: min(75vw, 65dvh) !important; }
+  #footer > div:last-child { padding-top: 8px !important; }
+}
+@media (max-height: 510px) and (min-width: 520px) {
+  .gz-flip-front button { padding-block: 8px !important; }
+  #play-flip .gz-flip-back {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: center;
+  }
+  #play-flip .gz-flip-back > div:first-child { grid-column: 1 / -1; justify-self: stretch; }
+  .gz-channels { flex-direction: column; padding-inline: 2vw; }
+  .gz-theater { width: min(100%, 77dvh); }
+}
 @media (max-width: 560px) { .gz-tiles { display: none !important; } }
+/* A short, solid extrusion preserves the counters at smaller title sizes. */
+.gz-flip-front h2 {
+  --offset: min(.06em, 6px);
+  text-shadow: var(--offset) var(--offset) var(--heading-shadow);
+}
+#make h2, #diverge h2 {
+  --offset: min(.048em, 5px);
+  letter-spacing: .02em;
+}
+.gz-sticker { display: block; position: relative; flex: none; width: 92px; height: 92px; }
+.gz-sticker img { display: block; width: 100%; height: 100%; }
+
+/* In wide windows, the actions balance the headline. The cue has a reserved
+   row at the bottom of that column, even during the headline entrance. */
+@media (min-width: 901px) and (orientation: landscape),
+       (min-width: 1101px),
+       (min-width: 710px) and (max-width: 900px) and (max-height: 650px) {
+  .gz-hero-logo { width: min(41vw, 60dvh, 540px); }
+  [data-gz-hero-grid] {
+    grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 380px);
+    align-content: stretch; align-items: center;
+    column-gap: clamp(30px, 5vw, 100px);
+  }
+  .gz-hero-message { padding-bottom: 4dvh; }
+  .gz-headline { width: min(100%, 146dvh); }
+  .gz-hero-controls {
+    align-self: stretch; width: 100%; display: grid;
+    grid-template-rows: 1fr auto; align-items: center; gap: clamp(16px, 3dvh, 40px);
+  }
+  .gz-actions { flex-direction: column; gap: clamp(17px, 3.5dvh, 36px); padding-right: 9px; }
+  .gz-actions a { padding-inline: 6px; font-size: clamp(13px, 1.3vw, 21px); }
+  .gz-scrolldown { justify-self: end; margin: 0; }
+}
+@media (min-width: 710px) and (max-width: 900px) and (max-height: 650px),
+       (min-width: 901px) and (max-height: 500px) {
+  .gz-hero-logo { width: min(32vw, 46dvh); }
+  .gz-actions { gap: 15px; }
+  .gz-actions a { min-height: 40px; padding: 8px 4px; }
+  .gz-scrolldown { width: clamp(42px, 11dvh, 56px); }
+}
+
+/* The glasses and Diverge artwork have more whitespace in the source SVG
+   than the aperture. Frame the printed part of each sticker in its own box. */
+@media (max-width: 560px) and (orientation: portrait), (max-height: 560px) and (min-width: 520px) {
+  .gz-sticker {
+    width: 94px; height: 48px; overflow: hidden;
+  }
+  .gz-sticker img {
+    position: absolute; left: 50%; top: 50%; width: 150%; height: auto;
+    transform: translate(-50%, -50%);
+  }
+  #play .gz-sticker img { transform: translate(-53%, -55%); }
+  #diverge .gz-sticker { width: 72px; }
+  #diverge .gz-sticker img { width: 108%; transform: translate(-50%, -55%); }
+}
+@media (min-width: 520px) and (max-height: 560px) {
+  .gz-flip-front, .gz-flip-back {
+    --card-padding: clamp(12px, 12dvh - 34px, 26px);
+    padding: var(--card-padding) !important; gap: clamp(8px, 6dvh - 15px, 16px) !important;
+  }
+  .gz-flip-front h2 { font-size: clamp(36px, 11dvh, 58px) !important; }
+  .gz-lens:not(#adapt) .gz-flip-front {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; align-content: center; justify-items: start;
+  }
+  .gz-lens:not(#adapt) .gz-flip-front > div:last-child { display: contents !important; }
+  .gz-flip-front .gz-sticker { grid-row: 1 / 3; grid-column: 2; }
+  .gz-flip-front p, .gz-flip-front button { grid-column: 1 / -1; }
+  .gz-adapt-sticker {
+    position: absolute; right: 12px; top: 10px;
+    width: 48px !important; height: 48px !important;
+  }
+  .gz-flip-front button, .gz-btn-back { min-height: clamp(36px, 10dvh, 44px); }
+}
+
+/* Phone landing. Keep the menu together, then read the artwork in three
+   pairs of lines. Leave the right end of the last action row for the cue. */
+@media (max-width: 560px) and (orientation: portrait) {
+  #g-hero { --gz-pad-y: clamp(16px, 3.5dvh, 38px); gap: 12px !important; }
+  #g-hero header { gap: 7px !important; }
+  .gz-hero-logo { width: min(80vw, 39dvh); }
+  #g-hero nav { width: 100%; justify-content: space-between; gap: 4px !important; letter-spacing: .12em !important; }
+  #g-hero nav a { display: grid; align-items: center; min-height: 42px; }
+  [data-gz-hero-grid] { align-content: stretch; grid-template-rows: 1fr auto; --hero-gap: clamp(10px, 2dvh, 22px); }
+  .gz-hero-message { align-self: center; }
+  .gz-hero-message p { font-size: clamp(15px, 4.75vw, 23px); }
+  .gz-headline { width: min(100%, 42dvh, 96dvh - 362px); aspect-ratio: 596 / 620; }
+  .gz-phone-headline { display: block; }
+  .gz-wide-headline { display: none; }
+  .gz-hero-controls { position: relative; width: 100%; }
+  .gz-actions { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px 16px; margin-right: 7px; }
+  .gz-actions a {
+    min-height: clamp(44px, 6.5dvh, 58px); padding: 8px 3px; letter-spacing: .08em;
+    font-size: clamp(11px, 3.45vw, 16px);
+  }
+  .gz-actions .gz-btn-follow { grid-column: 1 / -1; margin-right: 20vw; }
+  .gz-scrolldown { position: absolute; right: 0; bottom: 0; width: min(16vw, 7.6dvh); }
+}
+@media (max-width: 560px) and (orientation: portrait) and (max-height: 619px) {
+  .gz-headline { width: 100%; aspect-ratio: 1091.41 / 397.26; }
+  .gz-phone-headline { display: none; }
+  .gz-wide-headline { display: block; }
+}
+@media (max-width: 560px) and (orientation: portrait) and (min-height: 540px) and (max-height: 619px) {
+  .gz-headline { width: min(100%, 148dvh - 542px); aspect-ratio: 784 / 526; }
+  .gz-wide-headline { display: none; }
+  .gz-tablet-headline { display: block; }
+}
+
+/* The complete glyph spans the phone, independent of the amount of copy.
+   Let its lower strokes show through the card above the bottom rail. */
+@media (max-width: 560px) and (orientation: portrait) {
+  .gz-lens {
+    --gz-pad-y: clamp(20px, 4dvh, 40px); align-items: flex-end !important;
+    padding-right: calc(var(--gz-pad-x) + 6px) !important;
+    padding-left: calc(var(--gz-pad-x) - 6px) !important;
+  }
+  .gz-lens [data-gz-bg-letter] {
+    width: 100% !important; height: auto !important; opacity: .56;
+    --letter-entry: 0px;
+  }
+  .gz-lens > [data-reveal] { margin-bottom: 12px; }
+  .gz-flip-front {
+    min-height: min(51dvh, 490px);
+    background: color-mix(in srgb, var(--card-color) var(--card-ink, 60%), transparent) !important;
+  }
+  #play .gz-flip-front, #adapt .gz-flip-front { --card-ink: 72%; }
+  .gz-flip-back { background: rgb(24 24 27 / 94%) !important; }
+  .gz-flip-front, .gz-flip-back {
+    --card-padding: clamp(15px, 5vw, 26px);
+    padding: var(--card-padding) !important; gap: clamp(14px, 2.3dvh, 22px) !important;
+  }
+  .gz-flip-front > div:first-child {
+    display: flex; align-items: center; min-height: 50px; font-size: 12px !important;
+    letter-spacing: .19em !important; padding-right: 96px;
+  }
+  .gz-flip-front { justify-content: space-between !important; }
+  .gz-sticker, .gz-adapt-sticker { position: absolute; right: var(--card-padding); top: var(--card-padding); }
+  .gz-adapt-sticker {
+    width: 52px !important; height: 52px !important;
+  }
+  .gz-flip-front h2 { font-size: min(21vw, 95px) !important; }
+  #adapt h2 { font-size: min(16.8vw, 78px) !important; }
+  #adapt .gz-flip-front { gap: 17px !important; }
+  #adapt p { font-size: clamp(16px, 4.1vw, 20px) !important; }
+  #diverge h2 { font-size: min(14.2vw, 74px) !important; }
+  .gz-flip-front p { font-size: clamp(16px, 4.6vw, 21px) !important; line-height: 1.4 !important; }
+  .gz-flip-front button { width: 100%; justify-content: center; min-height: 48px; padding: 10px 4px !important; }
+  .gz-flip-back > div:first-child > div { font-size: 12px !important; line-height: 1.35; letter-spacing: .14em !important; }
+  .gz-btn-back { min-height: 44px; }
+  .gz-services { grid-template-columns: 1fr; gap: 12px; }
+  .gz-service { grid-template: 1fr 1fr / 36% auto; text-align: left; gap: 3px 18px; }
+  .gz-service .gz-work-slot { grid-row: 1 / -1; min-height: 0; font-size: 26px; }
+  .gz-service strong { align-self: end; font-size: 18px; margin: 0; }
+  .gz-service span { font-size: 15px; }
+  .gz-theater { aspect-ratio: 3 / 2; flex: 1; }
+  .gz-theater img { width: 36%; }
+  .gz-theater span { font-size: 14px; line-height: 1.35; }
+  .gz-channels { padding-block: 4px; }
+  .gz-flip-back > div:has(> .gz-work-slot) { flex: 1; min-height: 90px; }
+  .gz-flip-back > div > .gz-work-slot { opacity: .7; }
+  .gz-flip-back > div:nth-child(2):has(+ div > .gz-work-slot) span { padding: 8px !important; font-size: 12px !important; }
+
+  #footer > div:first-child { gap: 4.5dvh !important; }
+  #footer > div:first-child img { width: 100% !important; }
+  #footer p { font-size: clamp(17px, 5vw, 23px) !important; line-height: 1.35; }
+  #footer p span { display: block; font: 8vw/1.15 'Archivo Black', sans-serif; margin-bottom: 10px; }
+  #footer nav { flex-direction: column; gap: 0 !important; font-size: 16px !important; }
+  #footer nav a {
+    border-top: 2px solid #18181b; min-height: clamp(44px, 7.4dvh, 78px);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  #footer nav a::after { content: ""; width: 18px; height: 18px; background: var(--lens-ink); }
+  .gz-footer-nav-make { --lens-ink: #084a8c; }
+  .gz-footer-nav-play { --lens-ink: #e8323a; }
+  .gz-footer-nav-adapt { --lens-ink: #1fb755; }
+  .gz-footer-nav-diverge { --lens-ink: #f9b233; }
+}
+@media (max-width: 560px) and (orientation: portrait) and (max-height: 700px) {
+  .gz-flip-front, .gz-flip-back { gap: 12px !important; --card-padding: 14px; }
+  .gz-flip-front h2 { font-size: min(19vw, 10dvh) !important; }
+  #adapt h2 { font-size: min(17vw, 9dvh) !important; }
+  #diverge h2 { font-size: min(14.2vw, 9dvh) !important; }
+  .gz-flip-front p { font-size: 16px !important; }
+  #adapt .gz-flip-front { gap: 12px !important; --card-ink: 78%; }
+  #adapt p { font-size: 15px !important; }
+  #footer > div:first-child { gap: 2.5dvh !important; }
+  #footer p span { font-size: min(8vw, 5dvh); }
+}
+
+@media (max-width: 560px) and (orientation: portrait) and (max-height: 540px) {
+  [data-gz-mim-mark] { width: 14dvh; }
+  .gz-matter-title { width: 51dvh; }
+  .gz-matter-subhead { margin-left: max(0px, 50% - 25.5dvh); }
+  #adapt p { font-size: 14px !important; line-height: 1.35 !important; }
+}
+@media (min-width: 520px) and (max-height: 345px) {
+  .gz-service .gz-work-slot { min-height: 44px; }
+  .gz-lens > [data-reveal] { margin-bottom: 10px; }
+  .gz-flip-front, .gz-flip-back { --card-padding: 10px; }
+}

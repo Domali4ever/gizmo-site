@@ -21,7 +21,7 @@ from an older export, not the current architecture.)
   make-it-matter, footer). Most element styling is inline (`style="..."`), matching each element's
   one-off design — this is intentional, not something to "clean up" into classes.
 - [styles.css](styles.css) — only what inline styles can't express: `@font-face` rules, the CSS
-  reset, keyframe animations, the responsive media queries, the shared `.gz-tiles`/`.gz-tile`
+  reset, keyframe animations, the adaptive layouts, the shared `.gz-tiles`/`.gz-tile`
   magnet-tile rules, and every `:hover` rule (a real `:hover` selector can't live in a `style`
   attribute).
 - [script.js](script.js) — all interactivity: the magnet-tile cursor-follow hover effect per

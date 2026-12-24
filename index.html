@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="gz-scroll" style="--gz-rail: 76px; --gz-pad-y: clamp(24px, 4vh, 56px); --gz-pad-x: clamp(20px, 5vw, 80px); display: grid; grid-template-columns: var(--gz-rail) minmax(0, 1fr); height: 100dvh; overflow-x: hidden; overflow-y: auto; background: #18181b; font-family: Archivo, sans-serif; color: #f7f7f7;">
+<div id="gz-scroll" style="--gz-pad-y: clamp(24px, 4vh, 56px); --gz-pad-x: clamp(20px, 5vw, 80px); display: grid; grid-template-columns: var(--gz-rail) minmax(0, 1fr); height: 100dvh; overflow-x: hidden; overflow-y: auto; background: #18181b; font-family: Archivo, sans-serif; color: #f7f7f7;">
   <div data-gz-rail="" style="position: sticky; top: 0; align-self: start; height: 100dvh; background: #18181b; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 0; box-sizing: border-box; border-right: 3px solid #f7f7f7;">
     <a href="#g-hero" data-gz-rail-mark="" style="display: block; line-height: 0;"><img src="assets/svg/lens-mark.svg" alt="Gizmo lens mark" style="width: 38px; height: 38px;"></a>
     <div data-gz-rail-letters="" style="display: flex; flex-direction: column; gap: 10px;">
@@ -25,7 +25,7 @@
 
   <div id="gz-content" style="min-width: 0;">
 
-  <section data-gz-section="" id="g-hero" data-screen-label="Hero" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #18181b; position: relative; display: flex; flex-direction: column; gap: clamp(16px, 3vh, 40px); padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
+  <section data-gz-section="" id="g-hero" data-screen-label="Hero" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #18181b; position: relative; display: flex; flex-direction: column; gap: clamp(12px, 2.5dvh, 32px); padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
 
     <div aria-hidden="true" class="gz-tiles" id="tiles-hero"></div>
     <svg aria-hidden="true" viewBox="0 0 1000 600" preserveAspectRatio="none" style="position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none;">
@@ -38,7 +38,7 @@
       <path class="gz-neon-line" d="M 925,60 V 120 H 900 V 180 H 975 V 240 H 950 V 300" stroke="#1fb755" style="filter: drop-shadow(0 0 4px #1fb755); animation-delay: 11.1s, 29.1s;"></path>
     </svg>
     <header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: clamp(12px, 2vh, 24px); position: relative; z-index: 2;">
-      <img src="assets/svg/light-wordmark.svg" alt="GIZMO" style="width: min(533px, 40vw); height: auto;">
+      <img src="assets/svg/light-wordmark.svg" alt="GIZMO" class="gz-hero-logo">
       <nav style="display: flex; flex-wrap: wrap; gap: clamp(14px, 2.4vw, 40px); font-size: clamp(13px, 0.95vw, 15px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;">
         <a href="#make" class="gz-hero-nav-make">Make</a>
         <a href="#play" class="gz-hero-nav-play">Play</a>
@@ -46,19 +46,41 @@
         <a href="#diverge" class="gz-hero-nav-diverge">diverge</a>
       </nav>
     </header>
-    <div data-gz-hero-grid="" style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 4vw; position: relative; z-index: 2;">
-      <div style="display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3.4vh, 36px); min-width: 0;">
-        <p data-reveal="" style="margin: 0; color: #1fb755; font-size: clamp(20px, 2.4vw, 36px); font-weight: 500; letter-spacing: 0.04em;">Designer. Builder. True Outlier.</p>
-        <h1 style="margin: 0;"><img data-reveal="" src="assets/svg/hero-h1.svg" alt="Questions the premise. Reveals the pattern. Makes it matter." style="width: min(1202px, 100%); height: auto; display: block"></h1>
-        <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: clamp(14px, 1.4vw, 22px); margin-top: 8px;">
-        <a href="#make-it-matter" class="gz-btn-view-work" style="background: #f7f7f7; color: #18181b; border: 3px solid #f7f7f7; box-shadow: 9px 9px 0 #084a8c; padding: clamp(14px, 2.2vh, 20px) clamp(26px, 2.8vw, 38px); font-size: clamp(14px, 1.2vw, 17px); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">View Work</a>
-        <a href="#footer" class="gz-btn-hero-start" style="background: #1fb755; color: #18181b; border: 3px solid #1fb755; box-shadow: 9px 9px 0 #e8323a; padding: clamp(14px, 2.2vh, 20px) clamp(26px, 2.8vw, 38px); font-size: clamp(14px, 1.2vw, 17px); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Start a Project</a>
-        <a href="#footer" class="gz-btn-follow" style="background: transparent; color: #f7f7f7; border: 3px solid #f7f7f7; padding: clamp(14px, 2.2vh, 20px) clamp(26px, 2.8vw, 38px); font-size: clamp(14px, 1.2vw, 17px); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Follow Gizmo</a>
-        </div>
+    <div data-gz-hero-grid="">
+      <div class="gz-hero-message">
+        <p data-reveal="">Designer. Builder. True Outlier.</p>
+        <h1 data-reveal="">
+          <svg class="gz-headline" role="img" aria-label="Questions the premise. Reveals the pattern. Makes it matter.">
+            <defs>
+              <image id="gz-headline-art" href="assets/svg/hero-h1.svg" width="1091.41" height="397.26"/>
+            </defs>
+            <svg class="gz-wide-headline" viewBox="0 0 1091.41 397.26"><use href="#gz-headline-art"/></svg>
+            <!-- Reflow the three phrases using the original outlined lettering. -->
+            <svg class="gz-tablet-headline" viewBox="0 0 784 526">
+              <svg width="495" height="99" viewBox="0 12 495 99"><use href="#gz-headline-art"/></svg>
+              <svg x="188" y="92" width="596" height="95" viewBox="495 12 596 95"><use href="#gz-headline-art"/></svg>
+              <svg y="214" width="391" height="95" viewBox="0 149 391 95"><use href="#gz-headline-art"/></svg>
+              <svg x="188" y="306" width="596" height="95" viewBox="391 149 596 95"><use href="#gz-headline-art"/></svg>
+              <svg y="428" width="784" height="95" viewBox="0 286 784 95"><use href="#gz-headline-art"/></svg>
+            </svg>
+            <svg class="gz-phone-headline" viewBox="0 0 596 620">
+              <svg y="0" width="495" height="99" viewBox="0 12 495 99"><use href="#gz-headline-art"/></svg>
+              <svg y="92" width="596" height="95" viewBox="495 12 596 95"><use href="#gz-headline-art"/></svg>
+              <svg y="214" width="391" height="95" viewBox="0 149 391 95"><use href="#gz-headline-art"/></svg>
+              <svg y="306" width="596" height="95" viewBox="391 149 596 95"><use href="#gz-headline-art"/></svg>
+              <svg y="428" width="399" height="95" viewBox="0 286 399 95"><use href="#gz-headline-art"/></svg>
+              <svg y="520" width="395" height="95" viewBox="411 286 395 95"><use href="#gz-headline-art"/></svg>
+            </svg>
+          </svg>
+        </h1>
       </div>
-      <div data-gz-scrolldown="" style="display: flex; flex-direction: column; align-items: flex-end; min-height: 0;">
-
-        <a href="#make" class="gz-scrolldown" data-reveal="" aria-label="Scroll down" style="position: relative; display: block; margin-top: auto; width: clamp(92px, 8vw, 136px); aspect-ratio: 127.07 / 119.83; transition: transform 0.45s cubic-bezier(.2,.9,.25,1);">
+      <div class="gz-hero-controls">
+        <div class="gz-actions">
+          <a href="#make" class="gz-btn-view-work" data-show-back>View Work</a>
+          <a href="#make-it-matter" class="gz-btn-hero-start">Start a Project</a>
+          <a href="#play" class="gz-btn-follow" data-show-back>Follow Gizmo</a>
+        </div>
+        <a href="#make" class="gz-scrolldown" data-gz-scrolldown="" aria-label="Scroll down to Make">
           <img src="assets/svg/curved-scroll-down.svg" alt="" class="gz-scroll-curve" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(.2,.9,.25,1);">
           <img src="assets/svg/lens-mark.svg" alt="" style="position: absolute; left: 56.8%; top: 59.1%; width: 44%; height: auto; transform: translate(-50%, -50%); animation: gz-spin 14s linear infinite; pointer-events: none;">
         </a>
@@ -66,86 +88,96 @@
     </div>
   </section>
 
-  <section data-gz-section="" id="make" data-screen-label="G — Make" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #084a8c; position: relative; display: flex; align-items: center; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
+  <section data-gz-section="" id="make" class="gz-lens" data-screen-label="G — Make" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #084a8c; position: relative; display: flex; align-items: center; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
 
     <div aria-hidden="true" class="gz-tiles" id="tiles-make"></div>
     <img data-letter="" data-gz-bg-letter="" src="assets/svg/bg-letter-g.svg" alt="" style="position: absolute; right: 0; top: 0; height: 100%; width: auto; z-index: 1; pointer-events: none;">
     <div data-reveal="" style="perspective: 1400px; position: relative; z-index: 2; width: min(640px, 100%); min-width: 0;">
       <div id="make-flip" style="display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.2,.9,.25,1);">
-        <div class="gz-flip-front" data-flip-toggle="make" aria-hidden="false" style="grid-area: 1 / 1; backface-visibility: hidden; background: #084a8c; border: 4px solid #18181b; box-shadow: 12px 12px 0 #f9b233; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.2vh, 20px); padding: clamp(22px, 3.4vh, 34px); box-sizing: border-box; cursor: pointer; position: relative; pointer-events: auto;">
+        <div class="gz-flip-front" data-flip-toggle="make" aria-hidden="false" style="grid-area: 1 / 1; backface-visibility: hidden; --card-color: #084a8c; background: var(--card-color); border: 4px solid #18181b; box-shadow: 12px 12px 0 #f9b233; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.2vh, 20px); padding: clamp(22px, 3.4vh, 34px); box-sizing: border-box; cursor: pointer; position: relative; pointer-events: auto;">
           <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #f9b233;">02 / Lens One</div>
-          <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(44px, 6.5vw, 118px); line-height: 0.9; text-transform: uppercase; color: #f7f7f7; text-shadow: 6px 6px 0 #f9b233; overflow-wrap: break-word;">Make</h2>
+          <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(44px, 6.5vw, 118px); line-height: 0.9; text-transform: uppercase; color: #f7f7f7; --heading-shadow: #f9b233; overflow-wrap: break-word;">Make</h2>
           <p style="margin: 0; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: #f7f7f7; font-weight: 600;">Complex ideas turned into clear brands, systems, and websites — built to ship.</p>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-            <button class="gz-btn-services-make" data-flip-toggle="make" tabindex="0" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 2px solid #f9b233; color: #f9b233; padding: 10px 18px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;">View Services ↻</button>
-            <img src="stickers/svg/MakeSticker.svg" alt="" style="width: 92px; height: 92px; flex-shrink: 0;">
+            <button class="gz-btn-services-make" data-flip-toggle="make" tabindex="0" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 2px solid #f9b233; color: #f9b233; padding: 10px 18px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;">Work &amp; Services ↻</button>
+            <span class="gz-sticker"><img src="stickers/svg/MakeSticker.svg" alt=""></span>
           </div>
         </div>
         <div class="gz-flip-back" aria-hidden="true" style="grid-area: 1 / 1; backface-visibility: hidden; transform: rotateY(180deg); background: #18181b; border: 4px solid #f9b233; box-shadow: 12px 12px 0 #f9b233; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 16px); padding: clamp(18px, 2.8vh, 28px); box-sizing: border-box; pointer-events: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
-            <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #f9b233;">Make / Services</div>
+            <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #f9b233;">Make / Work &amp; Services</div>
             <button class="gz-btn-back" data-flip-toggle="make" tabindex="-1" style="background: #f9b233; color: #18181b; border: 3px solid #f7f7f7; padding: 6px 12px; font-family: Archivo, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: transform 0.15s ease;">↩ Back</button>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <span style="background: #f9b233; color: #18181b; padding: 8px 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Brands</span>
-            <span style="background: #f9b233; color: #18181b; padding: 8px 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Websites</span>
-            <span style="background: #f9b233; color: #18181b; padding: 8px 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Systems</span>
+          <div class="gz-services">
+            <div class="gz-service">
+              <div class="gz-work-slot" id="make-work-1" aria-hidden="true">01</div>
+              <strong>Brands</strong>
+              <span lang="es-MX">Marcas</span>
+            </div>
+            <div class="gz-service">
+              <div class="gz-work-slot" id="make-work-2" aria-hidden="true">02</div>
+              <strong>Websites</strong>
+              <span lang="es-MX">Sitios web</span>
+            </div>
+            <div class="gz-service">
+              <div class="gz-work-slot" id="make-work-3" aria-hidden="true">03</div>
+              <strong>Systems</strong>
+              <span lang="es-MX">Sistemas</span>
+            </div>
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 100%; gap: 14px; height: clamp(150px, 24vh, 210px);">
-            <div class="gz-work-slot" id="make-work-1">Drop Make work</div>
-            <div class="gz-work-slot" id="make-work-2">Drop Make work</div>
-          </div>
+          <p class="gz-work-status">Portfolio previews pending.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section data-gz-section="" id="play" data-screen-label="I — Play" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #e8323a; position: relative; display: flex; align-items: center; justify-content: flex-end; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
+  <section data-gz-section="" id="play" class="gz-lens" data-screen-label="I — Play" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #e8323a; position: relative; display: flex; align-items: center; justify-content: flex-end; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
 
     <div aria-hidden="true" class="gz-tiles" id="tiles-play"></div>
     <img data-letter="" data-gz-bg-letter="" src="assets/svg/bg-letter-i.svg" alt="" style="position: absolute; left: 0; top: 0; height: 100%; width: auto; z-index: 1; pointer-events: none;">
     <div data-reveal="" style="perspective: 1400px; position: relative; z-index: 2; width: min(640px, 100%); min-width: 0;">
       <div id="play-flip" style="display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.2,.9,.25,1);">
-        <div class="gz-flip-front" data-flip-toggle="play" aria-hidden="false" style="grid-area: 1 / 1; backface-visibility: hidden; background: #e8323a; border: 4px solid #18181b; box-shadow: 12px 12px 0 #084a8c; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.2vh, 20px); padding: clamp(22px, 3.4vh, 34px); box-sizing: border-box; cursor: pointer; position: relative; pointer-events: auto;">
+        <div class="gz-flip-front" data-flip-toggle="play" aria-hidden="false" style="grid-area: 1 / 1; backface-visibility: hidden; --card-color: #e8323a; background: var(--card-color); border: 4px solid #18181b; box-shadow: 12px 12px 0 #084a8c; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.2vh, 20px); padding: clamp(22px, 3.4vh, 34px); box-sizing: border-box; cursor: pointer; position: relative; pointer-events: auto;">
           <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #18181b;">03 / Lens Two</div>
-          <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(44px, 6.5vw, 118px); line-height: 0.9; text-transform: uppercase; color: #f7f7f7; text-shadow: 6px 6px 0 #084a8c; overflow-wrap: break-word;">Play</h2>
-          <p style="margin: 0; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: #18181b; font-weight: 600;">Prototypes, experiments, and unconventional routes — the thing nobody scoped.</p>
+          <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(44px, 6.5vw, 118px); line-height: 0.9; text-transform: uppercase; color: #f7f7f7; --heading-shadow: #084a8c; overflow-wrap: break-word;">Play</h2>
+          <p style="margin: 0; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: #18181b; font-weight: 600;">Gaming, videos and livestreams.</p>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-            <button class="gz-btn-services-play" data-flip-toggle="play" tabindex="0" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 2px solid #f7f7f7; color: #f7f7f7; padding: 10px 18px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;">View Services ↻</button>
-            <img src="stickers/svg/PlaySticker.svg" alt="" style="width: 92px; height: 92px; flex-shrink: 0;">
+            <button class="gz-btn-services-play" data-flip-toggle="play" tabindex="0" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 2px solid #f7f7f7; color: #f7f7f7; padding: 10px 18px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;">Open Theater ↻</button>
+            <span class="gz-sticker"><img src="stickers/svg/PlaySticker.svg" alt=""></span>
           </div>
         </div>
         <div class="gz-flip-back" aria-hidden="true" style="grid-area: 1 / 1; backface-visibility: hidden; transform: rotateY(180deg); background: #18181b; border: 4px solid #084a8c; box-shadow: 12px 12px 0 #084a8c; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 16px); padding: clamp(18px, 2.8vh, 28px); box-sizing: border-box; pointer-events: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
-            <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #1fb755;">Play / Services</div>
+            <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #1fb755;">Play / Theater</div>
             <button class="gz-btn-back" data-flip-toggle="play" tabindex="-1" style="background: #084a8c; color: #f7f7f7; border: 3px solid #f7f7f7; padding: 6px 12px; font-family: Archivo, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: transform 0.15s ease;">↩ Back</button>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <span style="background: #084a8c; color: #f7f7f7; padding: 8px 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Prototypes</span>
-            <span style="background: #084a8c; color: #f7f7f7; padding: 8px 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Experiments</span>
+          <div class="gz-theater" aria-label="Featured stream or replay" role="region">
+            <img data-gz-icon="Play" alt="">
+            <strong>No preview available</strong>
+            <span>No stream or replay is featured right now.</span>
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 100%; gap: 14px; height: clamp(150px, 24vh, 210px);">
-            <div class="gz-work-slot" id="play-work-1">Drop Play work</div>
-            <div class="gz-work-slot" id="play-work-2">Drop Play work</div>
+          <div class="gz-channels">
+            <span>Twitch<small>Livestreams</small></span>
+            <span>YouTube<small>Videos</small></span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section data-gz-section="" id="adapt" data-screen-label="Z — Adapt" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #1fb755; position: relative; display: flex; align-items: center; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
+  <section data-gz-section="" id="adapt" class="gz-lens" data-screen-label="Z — Adapt" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #1fb755; position: relative; display: flex; align-items: center; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
 
     <div aria-hidden="true" class="gz-tiles" id="tiles-adapt"></div>
     <img data-letter="" data-gz-bg-letter="" src="assets/svg/bg-letter-z.svg" alt="" style="position: absolute; right: 0; top: 0; height: 100%; width: auto; z-index: 1; pointer-events: none;">
     <div data-reveal="" style="perspective: 1400px; position: relative; z-index: 2; width: min(640px, 100%); min-width: 0;">
       <div id="adapt-flip" style="display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.2,.9,.25,1);">
-        <div class="gz-flip-front" data-flip-toggle="adapt" aria-hidden="false" style="grid-area: 1 / 1; backface-visibility: hidden; background: #1fb755; border: 4px solid #18181b; box-shadow: 12px 12px 0 #e8323a; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.2vh, 20px); padding: clamp(22px, 3.4vh, 34px); box-sizing: border-box; cursor: pointer; position: relative; pointer-events: auto;">
+        <div class="gz-flip-front" data-flip-toggle="adapt" aria-hidden="false" style="grid-area: 1 / 1; backface-visibility: hidden; --card-color: #1fb755; background: var(--card-color); border: 4px solid #18181b; box-shadow: 12px 12px 0 #e8323a; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.2vh, 20px); padding: clamp(22px, 3.4vh, 34px); box-sizing: border-box; cursor: pointer; position: relative; pointer-events: auto;">
           <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #18181b;">04 / Lens Three</div>
-          <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(44px, 6.5vw, 100px); line-height: 0.9; text-transform: uppercase; color: #f7f7f7; text-shadow: 6px 6px 0 #e8323a; overflow-wrap: break-word;">Adapt</h2>
+          <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(44px, 6.5vw, 100px); line-height: 0.9; text-transform: uppercase; color: #f7f7f7; --heading-shadow: #e8323a; overflow-wrap: break-word;">Adapt</h2>
           <p style="margin: 0; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: #18181b; font-weight: 600;">Adapt is the story of changing my life while I'm living it. From navigating disability, finances and the road to relocation, to building a new life abroad, this is where I document the process—the setbacks, decisions, lessons and reality of learning to adapt along the way.</p>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
             <button class="gz-btn-services-adapt" data-flip-toggle="adapt" tabindex="0" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 2px solid #18181b; color: #18181b; padding: 10px 18px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;">View Services ↻</button>
-            <img src="lens-icons/adapt-icon.svg" alt="" style="width: 92px; height: 92px; flex-shrink: 0;">
+            <img class="gz-adapt-sticker" data-gz-icon="Adapt" alt="" style="width: 92px; height: 92px; flex-shrink: 0;">
           </div>
         </div>
         <div class="gz-flip-back" aria-hidden="true" style="grid-area: 1 / 1; backface-visibility: hidden; transform: rotateY(180deg); background: #18181b; border: 4px solid #e8323a; box-shadow: 12px 12px 0 #e8323a; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 16px); padding: clamp(18px, 2.8vh, 28px); box-sizing: border-box; pointer-events: none;">
@@ -167,19 +199,19 @@
     </div>
   </section>
 
-  <section data-gz-section="" id="diverge" data-screen-label="M — diverge" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #f9b233; position: relative; display: flex; align-items: center; justify-content: flex-end; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
+  <section data-gz-section="" id="diverge" class="gz-lens" data-screen-label="M — diverge" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #f9b233; position: relative; display: flex; align-items: center; justify-content: flex-end; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
 
     <div aria-hidden="true" class="gz-tiles" id="tiles-diverge"></div>
     <img data-letter="" data-gz-bg-letter="" src="assets/svg/bg-letter-m.svg" alt="" style="position: absolute; left: 0; top: 0; height: 100%; width: auto; z-index: 1; pointer-events: none;">
     <div data-reveal="" style="perspective: 1400px; position: relative; z-index: 2; width: min(640px, 100%); min-width: 0;">
       <div id="diverge-flip" style="display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.2,.9,.25,1);">
-        <div class="gz-flip-front" data-flip-toggle="diverge" aria-hidden="false" style="grid-area: 1 / 1; backface-visibility: hidden; background: #f9b233; border: 4px solid #18181b; box-shadow: 12px 12px 0 #1fb755; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.2vh, 20px); padding: clamp(22px, 3.4vh, 34px); box-sizing: border-box; cursor: pointer; position: relative; pointer-events: auto;">
+        <div class="gz-flip-front" data-flip-toggle="diverge" aria-hidden="false" style="grid-area: 1 / 1; backface-visibility: hidden; --card-color: #f9b233; background: var(--card-color); border: 4px solid #18181b; box-shadow: 12px 12px 0 #1fb755; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.2vh, 20px); padding: clamp(22px, 3.4vh, 34px); box-sizing: border-box; cursor: pointer; position: relative; pointer-events: auto;">
           <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #18181b;">05 / Lens Four</div>
-          <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(38px, 4.8vw, 74px); line-height: 0.9; text-transform: uppercase; color: #18181b; text-shadow: 5px 5px 0 #f7f7f7; overflow-wrap: break-word;">diverge</h2>
+          <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: clamp(38px, 4.8vw, 74px); line-height: 0.9; text-transform: uppercase; color: #18181b; --heading-shadow: #f7f7f7; overflow-wrap: break-word;">diverge</h2>
           <p style="margin: 0; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: #18181b; font-weight: 600;">Unconventional concepts — the outlier route to what matters.</p>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
             <button class="gz-btn-services-diverge" data-flip-toggle="diverge" tabindex="0" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 2px solid #18181b; color: #18181b; padding: 10px 18px; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;">View Services ↻</button>
-            <img src="stickers/svg/divergeSticker.svg" alt="" style="width: 92px; height: 92px; flex-shrink: 0;">
+            <span class="gz-sticker"><img src="stickers/svg/DivergenceSticker.svg" alt=""></span>
           </div>
         </div>
         <div class="gz-flip-back" aria-hidden="true" style="grid-area: 1 / 1; backface-visibility: hidden; transform: rotateY(180deg); background: #18181b; border: 4px solid #1fb755; box-shadow: 12px 12px 0 #1fb755; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 16px); padding: clamp(18px, 2.8vh, 28px); box-sizing: border-box; pointer-events: none;">
@@ -199,32 +231,33 @@
     </div>
   </section>
 
-  <section data-gz-section="" id="make-it-matter" data-screen-label="O — Make It Matter" data-gz-mim="" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #18181b; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 72px); padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
+  <section data-gz-section="" id="make-it-matter" data-screen-label="O — Make It Matter" data-gz-mim="" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #18181b; position: relative; display: grid; align-items: center; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
 
     <div aria-hidden="true" class="gz-tiles" id="tiles-mim"></div>
-    <div style="display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.4vh, 30px); min-width: 0; position: relative; z-index: 2;">
-    <div data-reveal="" style="display: flex; align-items: center; gap: 18px; position: relative; z-index: 2;">
-      <img src="assets/svg/red-seperator-o.svg" alt="" style="width: 8px; height: clamp(40px, 8vh, 64px);">
-      <img src="assets/svg/seperator-o.svg" alt="" style="width: 8px; height: clamp(40px, 8vh, 64px);">
-      <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #f9b233;">06 / Make It Matter</div>
+    <div class="gz-matter-copy">
+      <div class="gz-matter-label">
+        <img src="assets/svg/red-seperator-o.svg" alt="">
+        <span>06 / Make It Matter</span>
+        <img src="assets/svg/seperator-o.svg" alt="">
+        <img src="assets/svg/light-wordmark.svg" alt="GIZMO">
+      </div>
+      <div class="gz-matter-title" data-reveal="">
+        <p>The pattern, revealed.</p>
+        <h2><img src="assets/svg/h1-text-o.svg" alt="There's more to your ideas."></h2>
+      </div>
+      <img data-letter="" data-gz-mim-mark="" src="assets/svg/lens-mark-mono-0.svg" alt="Let's make it matter!">
+      <img class="gz-matter-subhead" src="assets/svg/h2-text-o.svg" alt="Clear the fog. Quiet the noise. Reveal what's possible.">
+      <div class="gz-project">
+        <button type="button" class="gz-btn-mim-start" disabled aria-describedby="project-status">Start a Project</button>
+        <small id="project-status">Contact link pending</small>
+      </div>
     </div>
-    <div data-reveal="" style="display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 2;">
-      <img src="assets/svg/light-wordmark.svg" alt="GIZMO" style="width: min(300px, 40vw, 26vh); height: auto; display: block;">
-      <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #1fb755;">The pattern, revealed.</div>
-    </div>
-    <img data-reveal="" src="assets/svg/h1-text-o.svg" alt="There's more to your ideas." style="width: min(870px, 100%); height: auto; display: block; position: relative; z-index: 2">
-    <img data-reveal="" src="assets/svg/h2-text-o.svg" alt="Clear the fog. Quiet the noise. Reveal what's possible." style="width: min(520px, 62vw, 44vh); height: auto; display: block; position: relative; z-index: 2;">
-    <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 6px; position: relative; z-index: 2;">
-      <a href="#footer" class="gz-btn-mim-start" style="background: #e8323a; color: #f7f7f7; border: 3px solid #f7f7f7; box-shadow: 7px 7px 0 #f7f7f7; padding: 14px 26px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Start a Project</a>
-    </div>
-    </div>
-    <img data-letter="" data-gz-mim-mark="" src="assets/svg/lens-mark-mono-0.svg" alt="" style="width: clamp(0px, calc(100vw - 1080px), min(34vw, 66vmin, 620px)); height: auto; justify-self: end; position: relative; z-index: 1;">
   </section>
 
   <section data-gz-section="" id="footer" data-screen-label="Footer" style="min-height: 100dvh; scroll-snap-align: start; overflow: hidden; background: #fff; color: #18181b; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: var(--gz-pad-y) var(--gz-pad-x); box-sizing: border-box;">
     <div style="display: flex; flex-direction: column; gap: 30px; justify-content: center; flex: 1;">
       <img data-reveal="" src="assets/svg/bg-wordmark-footer.svg" alt="GIZMO" style="width: min(880px, 84vw); height: auto; display: block;">
-      <p data-reveal="" style="margin: 0; font-size: clamp(18px, 1.6vw, 24px); font-weight: 600;">The True Outlier. Question the premise, reveal the pattern, make it matter.</p>
+      <p data-reveal="" style="margin: 0; font-size: clamp(18px, 1.6vw, 24px); font-weight: 600;"><span>The True Outlier.</span> Question the premise, reveal the pattern, make it matter.</p>
       <nav data-reveal="" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;">
         <a href="#make" class="gz-footer-nav-make">Make</a>
         <a href="#play" class="gz-footer-nav-play">Play</a>
